@@ -31,5 +31,6 @@ rstudioapi::navigateToFile(file = file.path("Scripts", "DevelopTrainingData", "M
 desired_window = 1 # in seconds
 sample_rate = 25 # sampling frequency
 desired_overlap = 0 # how much does each window overlap
+available_axes <- c("x", "y", "z") # the name of your axes
 source(file.path("Scripts", "DevelopingTrainingData", "GenerateFeatures_Functions.R"))
-source(file.path("Scripts", "DevelopingTrainingData", "GenerateFeatures.R"))
+source(file.path("Scripts", "DevelopingTrainingData", "Main_GenerateFeatures.R"))

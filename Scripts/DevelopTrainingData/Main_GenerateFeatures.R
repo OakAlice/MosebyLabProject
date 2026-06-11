@@ -1,5 +1,4 @@
 # Generate features from the raw data -------------------------------------
-available_axes <- c("x", "y", "z") # change these to the name of your axes
 if(!file.exists(file.path("Data", "RabbitData", "FeatureLabelledData.csv"))){
   
   selected_data <- fread(file.path(base_path, "Data", "RabbitData", "CleanedlLabelledData.csv"))
