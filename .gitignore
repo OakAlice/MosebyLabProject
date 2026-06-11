@@ -1,0 +1,15 @@
+# Ignore the videos and csv because they are too big
+*.MP4
+*.MOV
+*.XML
+*.MTS
+*.DJI
+*.THM
+*.jpg
+*.SRT
+*.LRF
+*.png
+*.csv
+
+# ignore these folders
+/Data/
