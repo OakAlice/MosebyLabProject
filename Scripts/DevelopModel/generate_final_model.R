@@ -1,5 +1,5 @@
 # Generate the final model, to be used on the unlabelled data -------------
-generate_final_model <- function(data, model = 'RF', parameters){
+generate_final_model <- function(data, model = 'RF', parameters, target_classes = NULL){
   
   dt <- copy(data)
   
@@ -9,11 +9,17 @@ generate_final_model <- function(data, model = 'RF', parameters){
     na.omit() %>%
     mutate(Activity = as.factor(Activity))
   
-  # weight by class frequency
+  # class-frequency weights
   class_freq <- table(dt$Activity)
   class_weights <- 1 / class_freq
+  if (!is.null(target_classes)){ # if the target classes have been defined, weight them mroe
+    # importance multipliers: 1 = neutral, >1 = more important
+    importance <- setNames(rep(1, length(class_weights)), names(class_weights))
+    importance[target_classes] <- 3
+    class_weights <- class_weights * importance[names(class_weights)]
+  }
   class_weights <- class_weights / sum(class_weights)
-  weight <- class_weights[dt$Activity]
+  weight <- as.numeric(class_weights[as.character(dt$Activity)])
   
   final_model <- ranger(
     dependent.variable.name = "Activity",

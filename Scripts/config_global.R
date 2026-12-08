@@ -27,9 +27,6 @@ source(file = file.path("Scripts", "DevelopModel", "preprocessing.R"))
 source(file = file.path("Scripts", "DevelopModel", "performance_testing.R"))
 source(file = file.path("Scripts", "DevelopModel", "generate_final_model.R"))
 source(file = file.path("Scripts", "DevelopModel", "tune_model.R"))
-source(file = file.path("Scripts", "DevelopModel", "make_predictions.R"))
-source(file = file.path("Scripts", "DevelopModel", "methods_report.R"))
-source(file = file.path("Scripts", "DevelopModel", "ecological_analyses.R"))
 
 # Custom plotting
 my_theme <- function() {
@@ -54,4 +51,10 @@ more_colours <- c(
   "purple4", "mediumpurple3", "mediumorchid", "plum", "orchid3", "thistle",
   "deeppink3", "hotpink", "lightpink1",
   "mistyrose3", "lavenderblush2", "seashell2"
+)
+contrast_colours <- c(
+  "#F3C300", "#875692", "#F38400", "#A1CAF1", "#BE0032",
+  "#C2B280", "#848482", "#008856", "#E68FAC", "#0067A5",
+  "#F99379", "#604E97", "#F6A600", "#B3446C", "#DCD300",
+  "#882D17", "#8DB600", "#654522", "#E25822", "#2B3D26"
 )

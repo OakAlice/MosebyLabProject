@@ -17,6 +17,7 @@ tune_model <- function(features, k_folds = 3, inits = 5, rounds = 10, model = 'R
   metrics <- vector("list", k_folds) # performance
   plots <- vector("list", k_folds) # confusion plots
   parameters <- vector("list", k_folds) # the hyperparameters
+  conf_matrix <- vector("list", k_folds) # the actual matrices
   
   for (i in seq_len(k_folds)){
     
@@ -71,6 +72,12 @@ tune_model <- function(features, k_folds = 3, inits = 5, rounds = 10, model = 'R
     # weight by class frequency
     class_freq <- table(training_data$Activity)
     class_weights <- 1 / class_freq
+    if (!is.null(target_classes)){ # if the target classes have been defined, weight them mroe
+     # importance multipliers: 1 = neutral, >1 = more important
+      importance <- setNames(rep(1, length(class_weights)), names(class_weights))
+      importance[target_classes] <- 3
+      class_weights <- class_weights * importance[names(class_weights)]
+    }
     class_weights <- class_weights / sum(class_weights)
     weight <- as.numeric(class_weights[as.character(training_data$Activity)])
     
@@ -122,6 +129,7 @@ tune_model <- function(features, k_folds = 3, inits = 5, rounds = 10, model = 'R
     metrics[[i]] <- fold_metrics$metrics
     parameters[[i]] <- fold_parameters
     plots[[i]] <- fold_confusion
+    conf_matrix[[i]] <- fold_metrics$conf_matrix_padded
   }
   
   all_metrics <- rbindlist(metrics , idcol = "fold")
@@ -130,7 +138,8 @@ tune_model <- function(features, k_folds = 3, inits = 5, rounds = 10, model = 'R
   
   return(list(metrics = all_metrics, 
               parameters = all_parameters, 
-              confusion_plots = plots))
+              confusion_plots = plots,
+              confusion_matrics = conf_matrix))
 }
 
 # remove redundant and NA columns
@@ -204,6 +213,12 @@ model_optimisation <- function(feature_data, target_classes, optimisation_metric
       # class-frequency weights
       class_freq <- table(training_data$Activity)
       class_weights <- 1 / class_freq
+      if (!is.null(target_classes)){ # if the target classes have been defined, weight them mroe
+        # importance multipliers: 1 = neutral, >1 = more important
+        importance <- setNames(rep(1, length(class_weights)), names(class_weights))
+        importance[target_classes] <- 3
+        class_weights <- class_weights * importance[names(class_weights)]
+      }
       class_weights <- class_weights / sum(class_weights)
       weight <- as.numeric(class_weights[as.character(training_data$Activity)])
       
