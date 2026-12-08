@@ -1,6 +1,6 @@
 # Code for assisting Moseby research group at UNSW
 
-I assisted the UNSW Sydney Moseby lab to undertake accelerometer-based animal behaviour classification on data from rabbits, numbats, and bilbies. This repo contains the relavant code and worklog from this collaboration.
+I am assisting the UNSW Sydney Moseby lab to undertake accelerometer-based animal behaviour classification on data from rabbits, numbats, and bilbies. This repo contains the relavant code and worklog from this collaboration.
 
 ## Publication status
 *Work is in progress...*
