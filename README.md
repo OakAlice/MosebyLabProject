@@ -6,7 +6,7 @@ I assisted the UNSW Sydney Moseby lab to undertake accelerometer-based animal be
 *Work is in progress...*
 
 ## Data notes
-All labelled data was obtained from captive holds while deployment data was from free-roaming individuals. All data was collected by the UNSW team. Training individuals were not necessarily the same individuals as the wild deployment individuals. Video data was collected with camera traps, capturing short (<30sec) videos. Accelerometer data was collected continuously at **XX** Hz and **XX** sensitivity with Technosmart devices. 
+All labelled data was obtained from captive holds while deployment data was from free-roaming individuals. All data was collected by the UNSW team. Training individuals were not necessarily the same individuals as the wild deployment individuals. Video data was collected with camera traps, capturing short (<30sec) videos. Accelerometer data was collected continuously at 25 Hz and **XX?** sensitivity with Technosmart devices. 
 
 ## Summary
 Data was created by matching data sources (accel and video). These were aligned in R to account for time discrepency and drift, and then imported into the custom matlab for annotation. This work was done by Brendan via the scripts in the [DevelopTrainingData](https://github.com/OakAlice/MosebyLabProject/tree/main/Scripts/DevelopTrainingData) folder.
