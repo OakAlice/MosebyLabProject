@@ -3,34 +3,42 @@
 # Moseby's research group in the Centre for Ecosystem Science, UNSW
 # For more info, contact me at oakleigh.wilson05@gmail.com
 
-# In general, this is a very hands-on script
-# Sourceable files will be denoted as such, otherwise assume manual work-through
-# This is base code and will need to be tweaked and updated to the specifics of each dataset
-
 # Set up ------------------------------------------------------------------
 setwd("C:/Users/oaw001/OneDrive - University of the Sunshine Coast/MoesbyProject")
+source("config_global.R")
 
-pacman::p_load(tidyverse,
-               data.table,
-               plotly,
-               purrr)
+species <- "rabbit" # define which of the species we are wokring on
+source(paste0("config_", species, ".R")) # load in the specific configirations for this dataset
 
-# Step 1: Generating training data ------------------------------------------
-# This stage is mainly manual and can be done with the following scripts
-# (Though I think you guys used your own script? In which case, ignore this)
-rstudioapi::navigateToFile(file = file.path("Scripts", "DevelopTrainingData", "Main_Alignment.R"))
+# Generating labelled data -------------------------------------------------
+# Labelled data was generated using the scripts provided in the DevelopTrainingData folder
+# all work was done by Brendan
+# final annotations were provided to me in the following file
+labelled_raw <- fread(file.path("Data", species, "Labelled", "Original_labelled_raw.csv"))
 
 # Explore the data to determine the final behavioural categories
-# This is fully manual and iterative and can be controlled here:
-rstudioapi::navigateToFile(file = file.path("Scripts", "DevelopTrainingData", "Main_Explore.R"))
+plotTraceExamples()
+plotVolume()
 
-# Step 2: Generating features from the data ---------------------------------
-# This stage is automated and can just be run
-# However, recommend working through with a tiny amoutn of data first to debug on system
-# also need to set the run variables first
-desired_window = 1 # in seconds
-sample_rate = 25 # sampling frequency
-desired_overlap = 0 # how much does each window overlap
-available_axes <- c("x", "y", "z") # the name of your axes
-source(file.path("Scripts", "DevelopingTrainingData", "GenerateFeatures_Functions.R"))
-source(file.path("Scripts", "DevelopingTrainingData", "Main_GenerateFeatures.R"))
+# I relabelled the categories as follows...
+
+# insert here....
+
+fwrite(relabelled_raw, file.path("Data", species, "Labelled", "Cleaned_labelled_raw.csv"))
+
+# Generating model ---------------------------------------------------------
+features <- generate_features(relabelled_raw, sample_rate, overlap_percent, window_length)
+tuning_metrics <- tune_model(features, 
+                             k_folds = 4, inits = 3, rounds = 5, 
+                             model = "RF", 
+                             bounds = "default",
+                             target_classes = target_class_list,
+                             optimisation_macro, optimisation_metric)
+parameters_all <- rbindlist(tuning_metrics$parameters)
+parameters <- list(mtry = 2, num_trees = 500, max_depth = 15) # default option 
+
+final_model <- generate_final_model(features, model = 'RF', parameters)
+
+# Generate predictions -----------------------------------------------------
+# When have the unlabelled data... do here...
+
